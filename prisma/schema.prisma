@@ -1,0 +1,75 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Verein {
+  id       Int        @id @default(autoincrement())
+  name     String     @unique
+  kuerzel  String     @unique
+  farbe    String
+  benutzer Benutzer[]
+  spieler  Spieler[]
+}
+
+model Benutzer {
+  id           Int      @id @default(autoincrement())
+  benutzername String   @unique
+  passwortHash String
+  verein       Verein   @relation(fields: [vereinId], references: [id])
+  vereinId     Int
+  erstelltAm   DateTime @default(now())
+}
+
+model Spieler {
+  id           Int          @id @default(autoincrement())
+  vorname      String
+  nachname     String
+  geburtsdatum DateTime
+  geschlecht   String // "m" | "w" | "d"
+  passnummer   String?      @unique
+  nationalitaet String?
+  spielrechtAb String?
+  handynr      String?
+  position     String? // Tor | Abwehr | Mittelfeld | Sturm
+  bemerkung    String?
+  kommentar    String? // Freitext, darf jeder Verein bearbeiten
+  aktiv        Boolean      @default(true)
+  verein       Verein       @relation(fields: [vereinId], references: [id])
+  vereinId     Int
+  kaderplaetze Kaderplatz[]
+  erstelltAm   DateTime     @default(now())
+  geaendertAm  DateTime     @updatedAt
+}
+
+model Saison {
+  id           Int          @id @default(autoincrement())
+  bezeichnung  String       @unique // "2026/27"
+  startjahr    Int          @unique
+  kaderplaetze Kaderplatz[]
+}
+
+model Kaderplatz {
+  id        Int     @id @default(autoincrement())
+  saison    Saison  @relation(fields: [saisonId], references: [id])
+  saisonId  Int
+  jugend    String // A..G
+  spieler   Spieler @relation(fields: [spielerId], references: [id], onDelete: Cascade)
+  spielerId Int
+  status    String  @default("fest") // fest | fraglich | probetraining | abgang
+  bemerkung String?
+
+  @@unique([saisonId, spielerId])
+}
+
+model Aenderungslog {
+  id       Int      @id @default(autoincrement())
+  zeit     DateTime @default(now())
+  verein   String
+  aktion   String
+  details  String?
+}
