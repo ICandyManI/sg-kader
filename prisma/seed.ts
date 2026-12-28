@@ -6,9 +6,9 @@ import { prisma } from "../src/lib/db";
 import { saisonBezeichnung } from "../src/lib/jugend";
 
 const VEREINE = [
-  { name: "TSV Vilslern", kuerzel: "VIL", farbe: "#1d4ed8", login: "vilslern" },
-  { name: "TSV 68 Baierbach", kuerzel: "BAI", farbe: "#15803d", login: "baierbach" },
-  { name: "SV Neufraunhofen", kuerzel: "NEU", farbe: "#b91c1c", login: "neufraunhofen" },
+  { name: "TSV Vilslern", kuerzel: "VIL", farbe: "#4f8fd6", login: "vilslern" },
+  { name: "TSV 68 Baierbach", kuerzel: "BAI", farbe: "#1f3f77", login: "baierbach" },
+  { name: "SV Neufraunhofen", kuerzel: "NEU", farbe: "#1b1b1a", login: "neufraunhofen" },
 ];
 
 async function main() {

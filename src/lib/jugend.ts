@@ -26,10 +26,10 @@ export function saisonBezeichnung(startjahr: number) {
 }
 
 export const STATUS = [
-  { wert: "fest", label: "Fest", farbe: "bg-green-100 text-green-800" },
-  { wert: "fraglich", label: "Fraglich", farbe: "bg-amber-100 text-amber-800" },
-  { wert: "probetraining", label: "Probetraining", farbe: "bg-sky-100 text-sky-800" },
-  { wert: "abgang", label: "Abgang", farbe: "bg-slate-200 text-slate-600 line-through" },
+  { wert: "fest", label: "Fest", farbe: "text-ink-2" },
+  { wert: "fraglich", label: "Fraglich", farbe: "text-warn" },
+  { wert: "probetraining", label: "Probetraining", farbe: "text-accent" },
+  { wert: "abgang", label: "Abgang", farbe: "text-ink-3 line-through" },
 ] as const;
 
 /**

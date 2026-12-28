@@ -1,19 +1,75 @@
 @import "tailwindcss";
 
+/* Kabinentafel: ruhige Grautöne, SG-Blau als einziger Akzent */
+@theme {
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  --color-canvas: #f6f6f4;
+  --color-surface: #ffffff;
+  --color-raised: #efefec;
+  --color-ink: #1b1b1a;
+  --color-ink-2: #55554f;
+  --color-ink-3: #6b6b64;
+  --color-line: rgb(27 27 26 / 0.09);
+  --color-line-strong: rgb(27 27 26 / 0.16);
+
+  --color-accent: #1c4f8f;
+  --color-accent-hover: #163f73;
+  --color-accent-soft: #e8eef6;
+
+  --color-warn: #a3580f;
+  --color-warn-soft: #fbf1e4;
+  --color-danger: #b42318;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 4.5rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
 @layer components {
   .input {
-    @apply block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm focus:border-green-700 focus:outline-none focus:ring-1 focus:ring-green-700;
+    @apply block h-9 w-full rounded-lg border border-line-strong bg-surface px-3 text-sm text-ink transition-colors duration-150 placeholder:text-ink-3 hover:border-ink-3 focus:border-accent focus:outline-none;
+  }
+  textarea.input {
+    @apply h-auto py-2;
   }
   .btn-primary {
-    @apply inline-flex items-center justify-center rounded-md bg-green-700 px-4 py-2 text-sm font-medium text-white hover:bg-green-800 disabled:opacity-50;
+    @apply inline-flex h-9 items-center justify-center gap-2 rounded-lg bg-accent px-4 text-sm font-medium text-white transition-[background-color,transform] duration-150 hover:bg-accent-hover active:scale-[0.98] disabled:opacity-50;
   }
   .btn {
-    @apply inline-flex items-center justify-center rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium hover:bg-slate-100;
+    @apply inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-line-strong bg-surface px-4 text-sm font-medium text-ink transition-[background-color,transform] duration-150 hover:bg-raised active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply inline-flex h-8 items-center justify-center gap-2 rounded-md px-2 text-sm text-ink-2 transition-colors duration-150 hover:bg-raised hover:text-ink;
+  }
+  .card {
+    @apply rounded-xl border border-line bg-surface;
   }
   .th {
-    @apply px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-slate-500;
+    @apply h-10 px-4 text-left text-xs font-medium whitespace-nowrap text-ink-3;
   }
   .td {
-    @apply px-3 py-2 text-sm whitespace-nowrap;
+    @apply h-11 px-4 text-sm whitespace-nowrap;
+  }
+  .figure {
+    @apply font-mono tabular-nums;
+  }
+  .page-title {
+    @apply text-[28px] leading-tight font-medium tracking-[-0.01em];
   }
 }
