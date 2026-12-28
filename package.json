@@ -10,7 +10,8 @@
     "import": "tsx scripts/import-csv.ts",
     "postinstall": "prisma generate",
     "vercel-build": "prisma migrate deploy && next build",
-    "uebernahme": "tsx scripts/uebernahme-sqlite.ts"
+    "uebernahme": "tsx scripts/uebernahme-sqlite.ts",
+    "passwort-reset": "tsx scripts/passwort-reset.ts"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",
